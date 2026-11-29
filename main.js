@@ -21,6 +21,7 @@ import {
 import { accionesCuenta, guardarPromptInstalacion, appInstalada, renderCuenta } from './cuenta.js';
 import { manejarEvento } from './avisos.js';
 import { cerrarEscaner } from './escaner.js';
+import { iniciarIconos } from './iconos.js';
 
 // ------------------------------------------------------------- pantalla de carga
 
@@ -599,3 +600,6 @@ try {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
+
+// Iconos propios en lugar de emoji (se aplican solos a todo lo que aparezca en pantalla).
+try { iniciarIconos(); } catch (e) { /* si falla, quedan los emoji de siempre */ }

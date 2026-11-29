@@ -6,7 +6,7 @@
 //  - Avisos: muestra las notificaciones y, al tocarlas, abre la app.
 // Al cambiar archivos de la app, sube VERSION para limpiar copias viejas.
 
-const VERSION = 'p3m-v15';
+const VERSION = 'p3m-v16';
 const ARCHIVOS = [
   './',
   'index.html',
@@ -15,6 +15,7 @@ const ARCHIVOS = [
   'icon-192.png',
   'icon-512.png',
   'main.js',
+  'iconos.js',
   'config.js',
   'firebase.js',
   'auth.js',

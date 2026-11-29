@@ -135,3 +135,9 @@ details > summary::-webkit-details-marker { display: none; }
   table.tabla-movil td[colspan] { grid-column: 1 / -1; }
   table.tabla-movil td:last-child { white-space: normal !important; }
 }
+
+/* ---- Iconos propios (SVG) ---- */
+.ic{width:1.2em;height:1.2em;display:inline-block;vertical-align:-0.22em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic-ok{color:#16a34a}.ic-mal{color:#dc2626}.ic-aviso{color:#d97706}.ic-gris{color:#94a3b8}
+.pestana .ic{width:1.5rem;height:1.5rem}
+.menu-item .ic{width:1.3em;height:1.3em;margin-right:.1em}
