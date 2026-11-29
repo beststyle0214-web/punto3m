@@ -204,6 +204,7 @@ export function renderCarrito() {
   $('carrito-contador').textContent = String(unidades);
   $('carrito-contador').classList.toggle('hidden', !unidades);
   $('barra-carrito-movil').classList.toggle('hidden', !unidades || estado.modoDueno);
+  if (!unidades || estado.modoDueno) document.body.classList.remove('carrito-abierto'); // sin productos no hay nada que mostrar
 }
 
 export function renderCajero() {
@@ -706,7 +707,8 @@ export const accionesPOS = {
     $('input-codigo-barras').value = '';
   },
   'abrir-escaner': abrirEscanerVentas,
-  'ver-carrito': () => $('seccion-carrito').scrollIntoView({ behavior: 'smooth', block: 'start' }),
+  'ver-carrito': () => document.body.classList.add('carrito-abierto'),
+  'cerrar-carrito': () => document.body.classList.remove('carrito-abierto'),
   cobrar: (d) => iniciarCobro(d.moneda),
   'todo-transferencia': todoPorTransferencia,
   'confirmar-venta': confirmarVenta,

@@ -166,11 +166,13 @@
             </section>
 
             <!-- Carrito -->
-            <section id="seccion-carrito" class="space-y-6 lg:sticky lg:top-4 self-start scroll-mt-4">
+            <div id="carrito-fondo" data-action="cerrar-carrito" class="carrito-fondo lg:hidden"></div>
+            <section id="seccion-carrito" class="carrito-hoja space-y-6 lg:sticky lg:top-4 self-start scroll-mt-4" aria-label="Carrito">
                 <div class="carrito-panel">
+                    <button type="button" data-action="cerrar-carrito" class="carrito-asa lg:hidden" aria-label="Plegar carrito"><span></span></button>
                     <div class="carrito-cabecera">
                         <h3 class="carrito-titulo"><span class="carrito-icono">🛒</span> Carrito <span id="carrito-contador" class="carrito-contador hidden">0</span></h3>
-                        <button type="button" data-action="vaciar-carrito" class="carrito-limpiar">🧹 Vaciar</button>
+                        <div class="flex items-center gap-2"><button type="button" data-action="vaciar-carrito" class="carrito-limpiar">🧹 Vaciar</button><button type="button" data-action="cerrar-carrito" class="carrito-plegar lg:hidden" aria-label="Plegar carrito">✕</button></div>
                     </div>
                     <div class="carrito-lista" id="lista-carrito">
                         <p class="text-slate-400 text-sm italic">Carrito vacío.</p>
@@ -185,6 +187,7 @@
                             <span class="carrito-total-num" id="total-cup">0 CUP</span>
                         </div>
                     </div>
+                    <button type="button" data-action="cerrar-carrito" class="carrito-seguir lg:hidden">➕ Seguir agregando productos</button>
                     <p class="carrito-pagar-et">Cobrar en</p>
                     <div class="grid grid-cols-3 gap-2">
                         <button type="button" data-action="cobrar" data-moneda="USD" class="pagar pagar-usd">💵<span>USD</span></button>
@@ -517,13 +520,11 @@
         <button type="button" data-action="tab-dueno" data-tab="ajustes" class="pestana"><span class="text-lg">⚙️</span><span>Ajustes</span></button>
     </nav>
 
-    <!-- Barra del carrito (solo teléfono): total siempre a la vista -->
-    <div id="barra-carrito-movil" class="hidden fixed bottom-0 inset-x-0 z-40 lg:hidden px-3 pt-2 no-print" style="padding-bottom: calc(0.6rem + env(safe-area-inset-bottom));">
-        <button type="button" data-action="ver-carrito" class="barra-carrito">
-            <span class="barra-carrito-icono">🛒<span id="unidades-movil" class="barra-carrito-n">0</span></span>
-            <span class="barra-carrito-texto"><span class="barra-carrito-ver">Ver carrito y cobrar</span>
-                <span class="barra-carrito-total" id="total-movil">$0.00 · 0 CUP</span></span>
-            <span class="barra-carrito-flecha">➔</span>
+    <!-- Botón flotante del carrito (solo teléfono): abajo a la derecha, abre el carrito plegable -->
+    <div id="barra-carrito-movil" class="hidden fixed right-3 z-40 lg:hidden no-print" style="bottom: calc(0.9rem + env(safe-area-inset-bottom));">
+        <button type="button" data-action="ver-carrito" class="fab-carrito" aria-label="Abrir carrito">
+            <span class="fab-carrito-total" id="total-movil">$0.00 · 0 CUP</span>
+            <span class="fab-carrito-boton">🛒<span id="unidades-movil" class="fab-carrito-n">0</span></span>
         </button>
     </div>
 
