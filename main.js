@@ -30,7 +30,17 @@ let accionCarga = null; // función del botón grande de la pantalla de carga (s
 
 /** Pantalla completa de estado. accion = { texto, fn } añade un botón grande. */
 function setCarga(texto, conSalida = false, accion = null) {
-  $('carga-texto').textContent = texto;
+  const t = $('carga-texto');
+  const base = String(texto).replace(/(…|\.{3})\s*$/, '');
+  const animar = base !== String(texto); // los textos que terminan en "…" llevan puntos que se mueven
+  t.textContent = base;
+  if (animar) {
+    const pts = document.createElement('span');
+    pts.className = 'pts';
+    pts.innerHTML = '<i></i><i></i><i></i>';
+    t.appendChild(pts);
+  }
+  $('pantalla-carga').classList.toggle('con-aviso', !animar);
   $('carga-salir').classList.toggle('hidden', !conSalida);
   accionCarga = accion ? accion.fn : null;
   $('carga-accion').textContent = accion ? accion.texto : '';
@@ -81,7 +91,8 @@ export function programarRender() {
 }
 
 function renderCabecera() {
-  $('badge-usuario').textContent = estado.user ? `${estado.user.email}${estado.esDueno ? ' 👑' : ''}` : 'Sin sesión';
+  // El correo ya no se muestra arriba (queda dentro del menú ☰).
+  $('badge-usuario').textContent = '';
   $('txt-modo-dueno').textContent = estado.modoDueno ? '🔓 Salir del panel del dueño' : '🔒 Panel del dueño';
   $('btn-cambiar-modo').classList.toggle('hidden', !!estado.user && !estado.esDueno);
   $('menu-usuario').textContent = estado.user ? estado.user.email : '';
@@ -450,7 +461,7 @@ $('form-login').addEventListener('submit', async (e) => {
   error.classList.add('hidden');
   $('login-info').classList.add('hidden');
   boton.disabled = true;
-  boton.textContent = 'Entrando…';
+  boton.innerHTML = 'Entrando<span class="pts"><i></i><i></i><i></i></span>';
   try {
     await iniciarSesion($('login-email').value.trim(), $('login-password').value);
     $('login-password').value = '';

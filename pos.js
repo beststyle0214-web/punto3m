@@ -121,16 +121,19 @@ function tarjetaProducto(p) {
   const agotado = disp <= 0;
   const bajo = !agotado && disp < estado.umbralStock;
   const foto = p.foto
-    ? `<img src="${esc(p.foto)}" alt="" loading="lazy" decoding="async" class="w-full h-24 sm:h-28 object-cover rounded-lg mb-2 bg-slate-100">`
-    : `<div class="w-full h-24 sm:h-28 rounded-lg mb-2 bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-3xl">${iconoCategoria(p.categoria)}</div>`;
+    ? `<img src="${esc(p.foto)}" alt="" loading="lazy" decoding="async" class="prod-foto">`
+    : `<div class="prod-foto prod-foto-vacia">${iconoCategoria(p.categoria)}</div>`;
+  const etiqueta = agotado ? '<span class="prod-stock prod-agotado">Agotado</span>'
+    : bajo ? `<span class="prod-stock prod-bajo">Quedan ${disp}</span>`
+    : `<span class="prod-stock">Stock ${disp}</span>`;
   return `<button type="button" data-action="agregar-producto" data-id="${esc(p.id)}"
-    class="text-left border dark:border-slate-700 p-2.5 rounded-xl bg-white dark:bg-slate-800 transition ${agotado ? 'opacity-50 cursor-not-allowed' : 'hover:border-indigo-500 active:scale-95 cursor-pointer'}">
-    ${foto}
-    <div class="font-bold text-sm leading-tight">${esc(p.nombre)}</div>
-    ${p.variante ? `<div class="text-xs text-slate-500 dark:text-slate-400">${esc(p.variante)}</div>` : ''}
-    <div class="text-indigo-600 dark:text-indigo-400 font-semibold mt-1">${esc(precioPrincipal(p))}</div>
-    <div class="text-xs text-emerald-600">${esc(precioSecundario(p, estado.tasaUSD))}</div>
-    <div class="text-xs mt-1.5 ${agotado ? 'text-red-500 font-bold' : bajo ? 'text-amber-600 font-semibold' : 'text-slate-400'}">${agotado ? 'AGOTADO' : (bajo ? '⚠️ Quedan: ' : 'Stock: ') + disp}</div>
+    class="prod-tarjeta ${agotado ? 'prod-sin' : ''}">
+    <div class="prod-marco">${foto}${agotado ? '' : '<span class="prod-mas">+</span>'}</div>
+    <div class="prod-nombre">${esc(p.nombre)}</div>
+    ${p.variante ? `<div class="prod-variante">${esc(p.variante)}</div>` : ''}
+    <div class="prod-precio">${esc(precioPrincipal(p))}</div>
+    <div class="prod-precio2">${esc(precioSecundario(p, estado.tasaUSD))}</div>
+    ${etiqueta}
   </button>`;
 }
 
@@ -176,26 +179,30 @@ export function renderCarrito() {
     ? lineas
         .map(({ producto: p, cantidad }) => {
           const sub = precioUnitUSD(p, estado.tasaUSD) * cantidad;
-          return `<div class="py-2 flex justify-between items-center text-xs border-b dark:border-slate-700 gap-2">
-            <div class="min-w-0"><strong class="block truncate">${esc(nombreProducto(p))}</strong>
-              <div class="text-[10px] text-slate-500">${esc(precioPrincipal(p))} c/u</div></div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-action="cambiar-cantidad" data-id="${esc(p.id)}" data-delta="-1" class="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded-lg font-bold text-base" aria-label="Quitar uno">−</button>
-              <span class="w-6 text-center font-bold">${cantidad}</span>
-              <button type="button" data-action="cambiar-cantidad" data-id="${esc(p.id)}" data-delta="1" class="w-8 h-8 bg-slate-200 dark:bg-slate-700 rounded-lg font-bold text-base" aria-label="Añadir uno">+</button>
-              <span class="font-semibold w-14 text-right">${fmtUSD(sub)}</span>
+          return `<div class="carrito-item">
+            <div class="carrito-item-info"><strong>${esc(nombreProducto(p))}</strong>
+              <span>${esc(precioPrincipal(p))} c/u</span></div>
+            <div class="carrito-item-der">
+              <div class="carrito-paso">
+                <button type="button" data-action="cambiar-cantidad" data-id="${esc(p.id)}" data-delta="-1" aria-label="Quitar uno">−</button>
+                <b>${cantidad}</b>
+                <button type="button" data-action="cambiar-cantidad" data-id="${esc(p.id)}" data-delta="1" aria-label="Añadir uno">+</button>
+              </div>
+              <span class="carrito-item-sub">${fmtUSD(sub)}</span>
             </div>
           </div>`;
         })
         .join('')
-    : '<p class="text-slate-400 text-sm italic">Carrito vacío.</p>';
+    : `<div class="carrito-vacio"><span>🛒</span><p>Tu carrito está vacío</p><small>Toca un producto para añadirlo</small></div>`;
 
   $('total-usd').textContent = fmtUSD(t.usd);
   $('total-cup').textContent = `${t.cup} CUP`;
 
   const unidades = lineas.reduce((s, l) => s + l.cantidad, 0);
   $('total-movil').textContent = `${fmtUSD(t.usd)} · ${t.cup} CUP`;
-  $('unidades-movil').textContent = `${unidades} ${unidades === 1 ? 'producto' : 'productos'}`;
+  $('unidades-movil').textContent = String(unidades);
+  $('carrito-contador').textContent = String(unidades);
+  $('carrito-contador').classList.toggle('hidden', !unidades);
   $('barra-carrito-movil').classList.toggle('hidden', !unidades || estado.modoDueno);
 }
 
